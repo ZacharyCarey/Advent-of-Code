@@ -62,4 +62,31 @@ namespace Day02
             return ParseInput(input).Select(robot.MoveTo).Sum();
         }
     }
+
+    public class Day02_Part2 : ISolution
+    {
+        public object? Solve(string input)
+        {
+            int[] Counts = new int[6];
+            foreach(var waypoint in Day02_Part1.ParseInput(input))
+            {
+                Counts[(int)waypoint]++;
+            }
+
+            int distance = 6 * Counts[(int)Waypoint.Red];
+            Robot robot = new();
+            Waypoint[] reverseWaypoints = [Waypoint.Violet, Waypoint.Blue, Waypoint.Green, Waypoint.Yellow, Waypoint.Orange];
+            foreach(Waypoint waypoint in reverseWaypoints)
+            {
+                int count = Counts[(int)waypoint];
+                if (count == 0)
+                    continue; // Nothing to do
+
+                distance += robot.MoveTo(waypoint) // Distance to make the first jump
+                            + 6 * (count - 1); // Distance for all subsequent sumbs
+            }
+
+            return distance;
+        }
+    }
 }
