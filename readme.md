@@ -2,7 +2,7 @@
 https://adventofcode.com/about
 
 ## Adding your puzzle input
-Starting in 2025, your puzzle data should be added to the "inputs" folder, usually named "Day01_Input.txt" but using the correct day number.
+Starting in 2025, your puzzle data should be added to the "inputs" folder, usually named "Day01_Input.txt" but using the correct day number. If you follow this format the inputs will automatically be ignored by git, as requested by the AoC creator to not upload puzzle inputs.
 
 ## Added new days
 Starting in 2025, create a new class using the following format and the name of the class will be used to determine the day/part number:
