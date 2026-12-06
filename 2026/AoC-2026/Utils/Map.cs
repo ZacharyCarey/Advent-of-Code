@@ -51,9 +51,11 @@ namespace Utils
         public int Height { get; }
         
         bool[][] Data;
+        bool Default;
 
-        public BooleanMap(string input, char blankChar = '.')
+        public BooleanMap(string input, char blankChar = '.', bool defaultValue = false)
         {
+            this.Default = defaultValue;
             var lines = input.Split();
             Height = lines.Length;
             Data = new bool[Height][];
@@ -75,7 +77,16 @@ namespace Utils
 
         public override bool this[int x, int y]
         {
-            get => Data[y][x];
+            get
+            {
+                if (x >= 0 && x < Width && y >= 0 && y < Height)
+                {
+                    return Data[y][x];
+                } else
+                {
+                    return Default;
+                }
+            }
             set => Data[y][x] = value;
         }
     }
