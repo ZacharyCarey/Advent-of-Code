@@ -17,7 +17,7 @@ namespace Day04
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
-        int SolvePart1(string barcode)
+        public static int SolvePart1(string barcode)
         {
             char?[] pattern = new char?[barcode.Length];
             for (int pattern_len = 1; pattern_len < barcode.Length; pattern_len++)
@@ -64,6 +64,14 @@ namespace Day04
 
             // Was unable to find something shorter, we have to print the entire barcode
             return barcode.Length;
+        }
+    }
+
+    public class Day04_Part2 : ISolution
+    {
+        public object? Solve(string input)
+        {
+            return Day04_Part1.SolvePart1(string.Join("", input.Split()));
         }
     }
 }
