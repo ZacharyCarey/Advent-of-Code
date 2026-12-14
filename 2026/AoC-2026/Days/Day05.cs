@@ -121,4 +121,44 @@ namespace Day05
         }
     }
 
+    public class Day05_Part2 : ISolution
+    {
+        public object? Solve(string input)
+        {
+            Button[] buttons = Day05_Part1.Parse(input).ToArray();
+            HashSet<int> checked_numbers = new();
+            HashSet<int> queued_numbers = new();
+
+            queued_numbers.Add(0); // Start point
+
+            while(queued_numbers.Count > 0)
+            {
+                // Get the next number and mark it as visited
+                int n = queued_numbers.First();
+                queued_numbers.Remove(n);
+                checked_numbers.Add(n);
+
+                // Press every button once to see what new numbers we can find
+                foreach(var button in buttons)
+                {
+                    int result = button.Push(n);
+                    if (result > 9999)
+                    {
+                        // only 4 digits maximum, anything greater is ignored
+                        continue;
+                    }
+                    else if (!checked_numbers.Contains(result))
+                    {
+                        // If the number is not checked yet, add it to the queue of new numbers to check
+                        // Since the queue is also a set, if we have already seen this number nothing will happen
+                        queued_numbers.Add(result);
+                    }
+                    // else we have already checked this number, so we dont want to check it again
+                }
+            }
+            
+            // All possible numbers should have been found by now
+            return checked_numbers.Sum();
+        }
+    }
 }
