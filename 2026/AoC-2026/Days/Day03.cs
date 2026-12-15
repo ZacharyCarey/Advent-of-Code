@@ -5,7 +5,7 @@ namespace Day03
 
     public class Day03_Part1 : ISolution
     {
-        public static int FindSquares(BooleanMap map, int x1, int y1)
+        public static int FindSquares(Map<bool> map, int x1, int y1)
         {
             int count = 0;
 
@@ -27,7 +27,7 @@ namespace Day03
 
         public object? Solve(string input)
         {
-            var map = new BooleanMap(input);
+            var map = Map<bool>.FromBooleanInput(input);
             int squares = 0;
             for (int y = 0; y < map.Height; y++)
             {
@@ -43,7 +43,7 @@ namespace Day03
 
     public class Day03_Part2 : ISolution
     {
-        public static int FindSquares(BooleanMap map, int x1, int y1)
+        public static int FindSquares(Map<bool> map, int x1, int y1)
         {
             int count = 0;
 
@@ -72,7 +72,7 @@ namespace Day03
 
         public object? Solve(string input)
         {
-            var map = new BooleanMap(input);
+            var map = Map<bool>.FromBooleanInput(input);
             int squares = 0;
             for (int y = 0; y < map.Height; y++)
             {
